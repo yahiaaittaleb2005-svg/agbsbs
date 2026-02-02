@@ -1,0 +1,8 @@
+<button id="buy">Vai al pagamento</button>
+<script>
+document.getElementById("buy").onclick = async () => {
+  const res = await fetch("/api/create-checkout");
+  const data = await res.json();
+  location.href = data.url;
+};
+</script>
